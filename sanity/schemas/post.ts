@@ -5,6 +5,12 @@ import {
     GreenHighlightIcon,
     GreenHighlightDecorator,
 } from "../components/HighlightDecorators";
+import {
+    aboutObjectDescription,
+    aboutTypeDescription,
+    aboutNameDescription,
+    aboutProcedureTypeDescription,
+} from "../components/SeoAboutDescriptions";
 
 const textDecorators = [
     { title: "Strong", value: "strong" },
@@ -430,6 +436,70 @@ export const postType = defineType({
                     title: "Revisor Médico (Nome)",
                     type: "string",
                     description: "Ex: Dr. Rômulo Oliveira. Usado no SEO (E-E-A-T) para indicar quem validou o artigo. Se não preenchido, será o autor.",
+                }),
+                defineField({
+                    name: "about",
+                    title: "Assunto Médico Principal (JSON-LD about)",
+                    type: "object",
+                    description: aboutObjectDescription,
+                    options: {
+                        collapsible: true,
+                        collapsed: false,
+                    },
+                    fields: [
+                        defineField({
+                            name: "type",
+                            title: "Tipo Schema.org (@type)",
+                            type: "string",
+                            description: aboutTypeDescription,
+                            options: {
+                                list: [
+                                    { title: "Condição / Doença (MedicalCondition)", value: "MedicalCondition" },
+                                    { title: "Procedimento Médico (MedicalProcedure)", value: "MedicalProcedure" },
+                                    { title: "Exame / Teste Médico (MedicalTest)", value: "MedicalTest" },
+                                    { title: "Sintoma (MedicalSymptom)", value: "MedicalSymptom" },
+                                    { title: "Tratamento / Terapia (MedicalTherapy)", value: "MedicalTherapy" },
+                                    { title: "Estrutura Anatômica (AnatomicalStructure)", value: "AnatomicalStructure" },
+                                ],
+                                layout: "dropdown",
+                            },
+                            validation: (Rule: any) =>
+                                Rule.custom((value: string | undefined, context: any) => {
+                                    if (context?.parent?.name && !value) {
+                                        return "Selecione o tipo Schema.org quando o nome estiver preenchido.";
+                                    }
+                                    return true;
+                                }),
+                        }),
+                        defineField({
+                            name: "name",
+                            title: "Nome do Assunto (name)",
+                            type: "string",
+                            description: aboutNameDescription,
+                            validation: (Rule: any) =>
+                                Rule.custom((value: string | undefined, context: any) => {
+                                    if (context?.parent?.type && !value) {
+                                        return "Informe o nome do assunto quando o tipo estiver selecionado.";
+                                    }
+                                    return true;
+                                }),
+                        }),
+                        defineField({
+                            name: "procedureType",
+                            title: "Tipo de Procedimento (opcional)",
+                            type: "string",
+                            description: aboutProcedureTypeDescription,
+                            hidden: ({ parent }: any) => parent?.type !== "MedicalProcedure",
+                            options: {
+                                list: [
+                                    { title: "Percutâneo (PercutaneousProcedure)", value: "https://schema.org/PercutaneousProcedure" },
+                                    { title: "Cirúrgico (SurgicalProcedure)", value: "https://schema.org/SurgicalProcedure" },
+                                    { title: "Não invasivo (NoninvasiveProcedure)", value: "https://schema.org/NoninvasiveProcedure" },
+                                ],
+                                layout: "dropdown",
+                            },
+                        }),
+                    ],
                 }),
             ],
         }),

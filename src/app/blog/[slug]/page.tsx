@@ -168,7 +168,12 @@ export default async function PostDetailPage({ params }: PageProps) {
         authorName,
         sectionCategory,
         keywords,
-        reviewerName
+        reviewerName,
+        about {
+          type,
+          name,
+          procedureType
+        }
       },
       "manualRelated": relatedPosts[]-> {
         title,
@@ -339,11 +344,19 @@ export default async function PostDetailPage({ params }: PageProps) {
       "suggestedMinAge": 18
     };
 
-    const about = {
-      "@type": "MedicalProcedure",
-      "name": "Bloqueio da coluna vertebral",
-      "procedureType": "https://schema.org/PercutaneousProcedure"
-    };
+    const aboutType = post.seo?.about?.type?.trim();
+    const aboutName = post.seo?.about?.name?.trim();
+    const aboutProcedureType = post.seo?.about?.procedureType?.trim();
+
+    const about = aboutType && aboutName
+      ? {
+          "@type": aboutType,
+          "name": aboutName,
+          ...(aboutType === "MedicalProcedure" && aboutProcedureType
+            ? { "procedureType": aboutProcedureType }
+            : {}),
+        }
+      : null;
 
     const physicianAuthor = {
       "@type": "Physician",
@@ -415,7 +428,7 @@ export default async function PostDetailPage({ params }: PageProps) {
         ...(ref.url && { "url": ref.url })
       })),
       "audience": audience,
-      "about": about
+      ...(about && { "about": about }),
     };
 
     // Schema 3: FAQPage para extração direta de Perguntas e Respostas por IAs
