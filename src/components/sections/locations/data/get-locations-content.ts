@@ -74,7 +74,7 @@ const localLocationsContent: LocationsContent = {
             id: "hospital-biocor",
             title: "Hospital Biocor - Rede D'Or",
             subtitle: "Nova Lima - MG",
-            address: "R. Da Paisagem, 290 - Vila Da Serra - Nova Lima",
+            address: "Alameda Oscar Niemeyer, 217 - Vila da Serra, Nova Lima - MG, 34006-056",
             phone: "(31) 3289-5000",
             mapUrl: "https://www.google.com/maps/place/Biocor+Rede+D'Or:+Pronto+Atendimento,+Emerg%C3%AAncia,+Pronto+Socorro/@-19.9814621,-43.9496673,17z/data=!3m1!4b1!4m6!3m5!1s0xa697ffa847f729:0xf2f6fd5e5f10c2a4!8m2!3d-19.9814672!4d-43.9447964!16s%2Fg%2F1v16rjtm?entry=ttu&g_ep=EgoyMDI2MDQxMy4wIKXMDSoASAFQAw%3D%3D",
             websiteUrl: "https://www.biocor.com.br",

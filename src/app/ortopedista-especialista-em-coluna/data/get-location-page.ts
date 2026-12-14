@@ -117,7 +117,8 @@ export async function getLocationPageContent(slug: string): Promise<CityData | n
                 faqs[] {
                     question,
                     answer
-                }
+                },
+                _updatedAt
             },
             "settings": *[_type == "locationSettings"][0]
         }`;
@@ -164,7 +165,8 @@ export async function getLocationPageContent(slug: string): Promise<CityData | n
                 conditions: (page.conditions && page.conditions.length > 0) ? page.conditions : localData?.conditions,
                 faqsTitle: page.faqsTitle || localData?.faqsTitle || `Perguntas Frequentes sobre Atendimento ${prefix}`,
                 faqs: (page.faqs && page.faqs.length > 0) ? page.faqs.slice(0, 5) : (localData?.faqs || []).slice(0, 5),
-                onlineBookingUrl: localData?.onlineBookingUrl
+                onlineBookingUrl: localData?.onlineBookingUrl,
+                updatedAt: page._updatedAt || undefined
             } as CityData;
         }
     } catch (error) {

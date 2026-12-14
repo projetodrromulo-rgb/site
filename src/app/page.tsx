@@ -46,6 +46,9 @@ import { LocalBusinessSEO } from "@/components/seo/LocalBusinessSEO";
 
 import ParallaxSection from "@/components/sections/parallax";
 
+// ISR: revalida automaticamente alterações feitas no Sanity a cada 5 minutos
+export const revalidate = 300;
+
 export default async function Home() {
   // Busca todos os conteúdos em paralelo para otimizar o TTFB e evitar timeouts
   const [

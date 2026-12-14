@@ -15,6 +15,17 @@ import { getParallaxContent } from "@/components/sections/parallax/data/get-cont
 import { getTestimonialsContent } from "@/components/sections/testimonials/data/get-content";
 import ParallaxSection from "@/components/sections/parallax";
 import { env } from "@/env";
+import {
+    SITE_URL,
+    PHYSICIAN_ID,
+    PRIMARY_UNIT,
+    PHYSICIAN_IDENTIFIERS,
+    getPrimaryPhoneE164,
+    getPhysicianSameAs,
+} from "@/lib/physician-schema";
+
+// ISR: revalida automaticamente alterações feitas no Sanity a cada 5 minutos
+export const revalidate = 300;
 
 const About = dynamic(() => import("@/components/sections/about"), {
     loading: () => <div className="min-h-[50vh] animate-pulse bg-white/5" />
@@ -137,7 +148,7 @@ export default async function CityPage({ params }: { params: Promise<{ location:
 
     const primaryTelephone = (data.locations && data.locations.length > 0 && data.locations[0].telephone)
         ? `+55${data.locations[0].telephone.replace(/[^0-9]/g, "")}`
-        : "+553135040045";
+        : getPrimaryPhoneE164();
 
     const reviewsJsonLd = (testimonialsContent?.testimonials || []).map((t: any) => ({
         "@type": "Review",
@@ -157,15 +168,25 @@ export default async function CityPage({ params }: { params: Promise<{ location:
     const physicianJsonLd = {
         "@context": "https://schema.org",
         "@type": "MedicalClinic",
-        "@id": `https://www.drromulocoluna.com.br/ortopedista-especialista-em-coluna/${data.slug}#clinic`,
-        "name": `Dr. Rômulo Oliveira - Ortopedista e Cirurgiao de coluna em ${data.name}`,
-        "image": "https://www.drromulocoluna.com.br/images/image-profile.webp",
+        "@id": `${SITE_URL}/ortopedista-especialista-em-coluna/${data.slug}#clinic`,
+        "name": `Dr. Rômulo Oliveira - Ortopedista e Cirurgião de Coluna em ${data.name}`,
+        "image": `${SITE_URL}/images/image-profile.webp`,
         "description": data.metaDescription,
-        "url": `https://www.drromulocoluna.com.br/ortopedista-especialista-em-coluna/${data.slug}`,
+        "url": `${SITE_URL}/ortopedista-especialista-em-coluna/${data.slug}`,
         "telephone": primaryTelephone,
+        "sameAs": getPhysicianSameAs(),
         "priceRange": "$$$",
-        "dateModified": "2026-08-12",
+        ...(data.updatedAt ? { "dateModified": new Date(data.updatedAt).toISOString() } : {}),
         "medicalSpecialty": ["Orthopedic", "SpineSurgery"],
+        "employee": {
+            "@type": "Physician",
+            "@id": PHYSICIAN_ID,
+            "name": "Dr. Rômulo Oliveira",
+            "jobTitle": "Especialista em Ortopedia e Cirurgia de Coluna",
+            "identifier": PHYSICIAN_IDENTIFIERS,
+            "url": `${SITE_URL}/#sobre`,
+            "sameAs": getPhysicianSameAs(),
+        },
         "aggregateRating": {
             "@type": "AggregateRating",
             "ratingValue": "5.0",
@@ -182,10 +203,10 @@ export default async function CityPage({ params }: { params: Promise<{ location:
         },
         "address": {
             "@type": "PostalAddress",
-            "streetAddress": data.address?.streetAddress || "Avenida Coronel José Dias Bicalho 928, bairro São Luiz/Pampulha",
+            "streetAddress": data.address?.streetAddress || PRIMARY_UNIT.streetAddress,
             "addressLocality": data.slug === "pampulha" ? "Belo Horizonte" : data.slug === "vila-da-serra" ? "Nova Lima" : data.name,
             "addressRegion": "MG",
-            "postalCode": data.address?.postalCode || "31275-050",
+            "postalCode": data.address?.postalCode || PRIMARY_UNIT.postalCode,
             "addressCountry": "BR"
         },
         "geo": data.geo ? {

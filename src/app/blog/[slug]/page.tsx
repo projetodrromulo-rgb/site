@@ -8,6 +8,12 @@ import { notFound } from "next/navigation";
 import { getEndOfTodayBrazil, isPostPublished } from "@/lib/blog-utils";
 import { AUTHOR_GROQ_FIELDS, getDefaultAuthor, resolveAuthorProfile } from "@/lib/author";
 import { CATEGORY_GROQ_FIELD } from "@/lib/category";
+import {
+  buildPhysicianAuthorSchema,
+  buildPublisherSchema,
+  PHYSICIAN_IDENTIFIERS,
+  getPhysicianSameAs,
+} from "@/lib/physician-schema";
 
 // ISR: A página do post é gerada em background e cacheada por 1 hora (3600s).
 // Isso fornece tempo de carregamento instantâneo e excelente indexabilidade para SEO.
@@ -358,20 +364,10 @@ export default async function PostDetailPage({ params }: PageProps) {
         }
       : null;
 
-    const physicianAuthor = {
-      "@type": "Physician",
-      "name": authorNameClean,
-      "jobTitle": authorProfile.role,
-      "medicalSpecialty": "Orthopedic",
-      "identifier": authorProfile.credentials,
-      "sameAs": [siteUrl],
-      "url": `${siteUrl}/sobre`,
-      "knowsAbout": [
-        "Bloqueio da coluna",
-        "Rizotomia por radiofrequência",
-        "Cirurgia de coluna"
-      ]
-    };
+    const physicianAuthor = buildPhysicianAuthorSchema({
+      name: authorNameClean,
+      jobTitle: authorProfile.role,
+    });
 
     const reviewerNameClean = post.seo?.reviewerName || authorNameClean;
     const physicianReviewer = {
@@ -379,8 +375,9 @@ export default async function PostDetailPage({ params }: PageProps) {
       "name": reviewerNameClean,
       "jobTitle": authorProfile.role,
       "medicalSpecialty": "Orthopedic",
-      "identifier": post.authorRole || authorProfile.credentials,
-      "sameAs": [siteUrl]
+      "identifier": PHYSICIAN_IDENTIFIERS,
+      "url": `${siteUrl}/#sobre`,
+      "sameAs": getPhysicianSameAs(),
     };
 
     const fallbackExcerpt = (post.excerptPlain || "")
@@ -407,11 +404,7 @@ export default async function PostDetailPage({ params }: PageProps) {
         "reviewedBy": physicianReviewer,
         "lastReviewed": new Date(`${post.medicalReviewedAt}T00:00:00-03:00`).toISOString(),
       }),
-      "publisher": {
-        "@type": "Organization",
-        "name": "Dr. Rômulo Oliveira - Cirurgia de Coluna",
-        "url": siteUrl
-      },
+      "publisher": buildPublisherSchema(),
       "datePublished": post.publishedAt
         ? new Date(post.publishedAt).toISOString()
         : (post._createdAt ? new Date(post._createdAt).toISOString() : new Date().toISOString()),

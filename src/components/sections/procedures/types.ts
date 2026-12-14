@@ -9,6 +9,7 @@ export interface Procedure {
     metaDescription?: string;
     faq?: { question: string; answer: string }[];
     references?: string[];
+    updatedAt?: string;
 }
 
 export interface ProceduresSectionContent {

@@ -1,67 +1,121 @@
 import { getLocationsContent } from "@/components/sections/locations/data/get-locations-content";
 import JsonLdHead from "@/components/seo/JsonLdHead";
-import { env } from "@/env";
+import {
+    SITE_URL,
+    PHYSICIAN_ID,
+    WEBSITE_ID,
+    PRIMARY_UNIT,
+    PHYSICIAN_IDENTIFIERS,
+    PHYSICIAN_KNOWS_ABOUT,
+    getPrimaryPhoneE164,
+    getPhysicianSameAs,
+    buildPhysicianAffiliations,
+} from "@/lib/physician-schema";
 
 export async function LocalBusinessSEO() {
     const locations = await getLocationsContent();
+    const primaryPhone = getPrimaryPhoneE164();
+    const affiliations = buildPhysicianAffiliations(locations.units);
 
     const physicianJsonLd = {
         "@context": "https://schema.org",
         "@type": "Physician",
-        "name": "Dr. Romulo Oliveira",
-        "image": "https://www.drromulocoluna.com.br/images/image-profile.webp",
-        "description": "Especialista em cirurgia de coluna minimamente invasiva em Belo Horizonte, Betim e Contagem. Tratamento de hérnia de disco, dor nas costas e deformidades.",
-        "url": "https://www.drromulocoluna.com.br/",
-        "telephone": "+5531900000000",
-        "medicalSpecialty": "OrthopedicSurgery",
+        "@id": PHYSICIAN_ID,
+        "name": "Dr. Rômulo Oliveira",
+        "alternateName": ["Dr. Romulo Oliveira", "Dr. Rômulo de Oliveira"],
+        "jobTitle": "Especialista em Ortopedia e Cirurgia de Coluna",
+        "image": `${SITE_URL}/images/image-profile.webp`,
+        "description": "Médico Ortopedista Especialista em Cirurgia de Coluna Minimamente Invasiva com atendimento principal no Hospital Biocor (Nova Lima) e unidades em Belo Horizonte, Betim e Contagem.",
+        "url": `${SITE_URL}/`,
+        "telephone": primaryPhone,
+        "medicalSpecialty": ["Orthopedic", "SpineSurgery"],
+        "identifier": PHYSICIAN_IDENTIFIERS,
+        "sameAs": getPhysicianSameAs(),
+        "hasMap": PRIMARY_UNIT.mapUrl,
         "priceRange": "$$$",
         "address": {
             "@type": "PostalAddress",
-            "streetAddress": "Via Expressa de Betim, 15500 - Duque de Caxias",
-            "addressLocality": "Betim",
-            "addressRegion": "MG",
-            "postalCode": "32673-472",
-            "addressCountry": "BR"
+            "streetAddress": PRIMARY_UNIT.streetAddress,
+            "addressLocality": PRIMARY_UNIT.addressLocality,
+            "addressRegion": PRIMARY_UNIT.addressRegion,
+            "postalCode": PRIMARY_UNIT.postalCode,
+            "addressCountry": PRIMARY_UNIT.addressCountry,
         },
         "geo": {
             "@type": "GeoCoordinates",
-            "latitude": -19.94085182661938,
-            "longitude": -44.147566703589625
+            "latitude": PRIMARY_UNIT.latitude,
+            "longitude": PRIMARY_UNIT.longitude,
         },
+        "contactPoint": [
+            {
+                "@type": "ContactPoint",
+                "telephone": primaryPhone,
+                "contactType": "appointments",
+                "areaServed": "BR",
+                "availableLanguage": "Portuguese",
+            },
+            {
+                "@type": "ContactPoint",
+                "telephone": PRIMARY_UNIT.telephone,
+                "contactType": "customer service",
+                "areaServed": "BR",
+                "availableLanguage": "Portuguese",
+            },
+        ],
+        "areaServed": [
+            { "@type": "City", "name": "Nova Lima" },
+            { "@type": "City", "name": "Belo Horizonte" },
+            { "@type": "City", "name": "Betim" },
+            { "@type": "City", "name": "Contagem" },
+        ],
+        "alumniOf": [
+            {
+                "@type": "EducationalOrganization",
+                "name": "UNEC - Centro Universitário de Caratinga",
+            },
+            {
+                "@type": "Hospital",
+                "name": "Hospital da Baleia (Fellowship em Cirurgia da Coluna)",
+            },
+        ],
+        "memberOf": {
+            "@type": "Organization",
+            "name": "SBOT - Sociedade Brasileira de Ortopedia e Traumatologia",
+        },
+        "affiliation": affiliations,
+        "knowsAbout": PHYSICIAN_KNOWS_ABOUT,
         "openingHoursSpecification": [
             {
                 "@type": "OpeningHoursSpecification",
                 "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
                 "opens": "08:00",
-                "closes": "18:00"
-            }
+                "closes": "18:00",
+            },
         ],
         "hasOfferCatalog": {
             "@type": "OfferCatalog",
             "name": "Tratamentos de Coluna",
             "itemListElement": [
-                { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Cirurgia Minimamente Invasiva" } },
-                { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Endoscopia de Coluna" } },
-                { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Tratamento de Hérnia de Disco" } }
-            ]
+                { "@type": "Offer", "itemOffered": { "@type": "MedicalProcedure", "name": "Cirurgia Minimamente Invasiva de Coluna" } },
+                { "@type": "Offer", "itemOffered": { "@type": "MedicalProcedure", "name": "Endoscopia de Coluna" } },
+                { "@type": "Offer", "itemOffered": { "@type": "MedicalProcedure", "name": "Bloqueios e Infiltrações da Coluna" } },
+                { "@type": "Offer", "itemOffered": { "@type": "MedicalProcedure", "name": "Rizotomia por Radiofrequência" } },
+                { "@type": "Offer", "itemOffered": { "@type": "MedicalProcedure", "name": "Artroplastia Cervical" } },
+                { "@type": "Offer", "itemOffered": { "@type": "MedicalProcedure", "name": "Artrodese da Coluna" } },
+            ],
         },
-        "location": locations.units.map(unit => ({
-            "@type": "MedicalClinic",
-            "name": unit.title,
-            "address": {
-                "@type": "PostalAddress",
-                "streetAddress": unit.address
-            },
-            "telephone": unit.phone
-        }))
+        "location": affiliations,
     };
 
     const websiteJsonLd = {
         "@context": "https://schema.org",
         "@type": "WebSite",
-        "name": "Dr. Romulo Oliveira",
-        "alternateName": ["Dr. Rômulo de Oliveira", "Dr. Rômulo Coluna"],
-        "url": "https://www.drromulocoluna.com.br/"
+        "@id": WEBSITE_ID,
+        "name": "Dr. Rômulo Oliveira",
+        "alternateName": ["Dr. Romulo Oliveira", "Dr. Rômulo de Oliveira", "Dr. Rômulo Coluna"],
+        "url": `${SITE_URL}/`,
+        "inLanguage": "pt-BR",
+        "publisher": { "@id": PHYSICIAN_ID },
     };
 
     return (

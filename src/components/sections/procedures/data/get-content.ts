@@ -32,7 +32,8 @@ export async function getProceduresContent(): Promise<ProceduresSectionContent> 
                     question,
                     answer
                 },
-                references
+                references,
+                _updatedAt
             }
         }`;
 
@@ -55,7 +56,8 @@ export async function getProceduresContent(): Promise<ProceduresSectionContent> 
                         metaTitle: item.metaTitle || fallbackItem.metaTitle || "",
                         metaDescription: item.metaDescription || fallbackItem.metaDescription || "",
                         faq: item.faq || [],
-                        references: item.references || []
+                        references: item.references || [],
+                        updatedAt: item._updatedAt || undefined
                     };
                 })
             };

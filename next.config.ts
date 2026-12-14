@@ -33,6 +33,16 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
       {
+        source: '/procedimentos/cirurgia-minimamente-invasiva',
+        destination: '/procedimentos/cirurgia-minimamente-invasiva-de-coluna',
+        permanent: true,
+      },
+      {
+        source: '/procedimentos/infiltracoes-e-bloqueios-da-coluna',
+        destination: '/procedimentos/infiltracoes-e-bloqueios',
+        permanent: true,
+      },
+      {
         source: '/tratamento-de-escoliose',
         destination: '/procedimentos/tratamento-de-escoliose',
         permanent: true,

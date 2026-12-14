@@ -40,7 +40,7 @@ export const novaLimaData: CityData = {
   locationPrefix: "em Nova Lima",
   clinicName: "no Hospital Biocor - Rede D'Or",
   address: {
-    streetAddress: "R. Da Paisagem, 290 - Vila Da Serra",
+    streetAddress: "Alameda Oscar Niemeyer, 217 - Vila da Serra",
     postalCode: "34006-056"
   },
   geo: {
@@ -50,7 +50,7 @@ export const novaLimaData: CityData = {
   locations: [
     {
       name: "Hospital Biocor - Rede D'Or",
-      streetAddress: "R. Da Paisagem, 290 - Vila Da Serra - Nova Lima - MG",
+      streetAddress: "Alameda Oscar Niemeyer, 217 - Vila da Serra, Nova Lima - MG, 34006-056",
       telephone: "(31) 3289-5000"
     }
   ],
@@ -87,7 +87,7 @@ export const novaLimaData: CityData = {
   faqs: [
     {
       question: "Onde o Dr. Rômulo atende na região de Nova Lima e Vila da Serra?",
-      answer: "Os atendimentos são realizados na estrutura premium do Hospital Biocor - Rede D'Or (Rua da Paisagem, 290 - Vila da Serra). O local oferece infraestrutura de ponta, estacionamento e máximo conforto para os pacientes da região."
+      answer: "Os atendimentos são realizados na estrutura premium do Hospital Biocor - Rede D'Or (Alameda Oscar Niemeyer, 217 - Vila da Serra, Nova Lima - MG). O local oferece infraestrutura de ponta, estacionamento e máximo conforto para os pacientes da região."
     },
     {
       question: "Como funciona a cirurgia de coluna por endoscopia no Biocor?",

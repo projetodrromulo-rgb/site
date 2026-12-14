@@ -45,4 +45,5 @@ export interface CityData {
     answer: string;
   }>;
   onlineBookingUrl?: string;
+  updatedAt?: string;
 }

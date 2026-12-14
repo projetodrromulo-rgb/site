@@ -40,7 +40,7 @@ export const vilaDaSerraData: CityData = {
   locationPrefix: "na Vila da Serra",
   clinicName: "no Hospital Biocor - Rede D'Or",
   address: {
-    streetAddress: "R. Da Paisagem, 290 - Vila Da Serra",
+    streetAddress: "Alameda Oscar Niemeyer, 217 - Vila da Serra",
     postalCode: "34006-056"
   },
   geo: {
@@ -50,7 +50,7 @@ export const vilaDaSerraData: CityData = {
   locations: [
     {
       name: "Hospital Biocor - Rede D'Or",
-      streetAddress: "R. Da Paisagem, 290 - Vila Da Serra - Nova Lima - MG",
+      streetAddress: "Alameda Oscar Niemeyer, 217 - Vila da Serra, Nova Lima - MG, 34006-056",
       telephone: "(31) 3289-5000"
     }
   ],
@@ -91,7 +91,7 @@ export const vilaDaSerraData: CityData = {
   faqs: [
     {
       question: "Onde fica o consultório do ortopedista de coluna na região?",
-      answer: "O atendimento presencial ocorre na estrutura de alto padrão do Hospital Biocor - Rede D'Or. O complexo está localizado na Rua da Paisagem, 290, bem na divisa entre o Vila da Serra e o Belvedere, oferecendo conforto e segurança."
+      answer: "O atendimento presencial ocorre na estrutura de alto padrão do Hospital Biocor - Rede D'Or. O complexo está localizado na Alameda Oscar Niemeyer, 217 - Vila da Serra, bem na divisa entre o Vila da Serra e o Belvedere, oferecendo conforto e segurança."
     },
     {
       question: "Quais tratamentos para a coluna são realizados na unidade do Biocor?",
