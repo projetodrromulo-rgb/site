@@ -63,6 +63,10 @@ export function getPrimaryPhoneE164(): string {
 export function getPhysicianSameAs(): string[] {
     const urls = [
         env().instagramUrl || "https://www.instagram.com/drromulooliveiracoluna/",
+        "https://www.doctoralia.com.br/perfil/romulo-oliveira-4",
+        "https://share.google/F27SpSUiGQ6fDq7k4",
+        "https://br.linkedin.com/in/r%C3%B4mulo-elias-de-oliveira-65945418a",
+        "https://www.rededorsaoluiz.com.br/encontre-um-medico/perfil/romulo-elias-de-oliveira",
     ].filter((u): u is string => Boolean(u && u.trim()));
 
     return Array.from(new Set(urls));
