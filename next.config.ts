@@ -47,6 +47,26 @@ const nextConfig: NextConfig = {
         destination: '/procedimentos/tratamento-de-escoliose',
         permanent: true,
       },
+      {
+        source: '/procedimentos/tratamento-escoliose',
+        destination: '/procedimentos/tratamento-de-escoliose',
+        permanent: true,
+      },
+      {
+        source: '/endocopia-de-coluna',
+        destination: '/procedimentos/endoscopia-de-coluna',
+        permanent: true,
+      },
+      {
+        source: '/blog/hernia-de-disco-sintomas-causas-e-tratamento',
+        destination: '/blog/hernia-de-disco-sintomas-quando-procurar-ajuda',
+        permanent: true,
+      },
+      {
+        source: '/blog/hernia-de-disco-precisa-de-cirurgia-mitos-e-verdades',
+        destination: '/blog/hernia-de-disco-sintomas-quando-procurar-ajuda',
+        permanent: true,
+      },
     ];
   },
 };

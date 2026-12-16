@@ -40,7 +40,7 @@ const localBlogContent: BlogSectionContent = {
         },
         {
             title: "Hérnia de Disco: Entenda o que é, os sintomas e quando procurar ajuda",
-            slug: "hernia-de-disco-precisa-de-cirurgia-mitos-e-verdades",
+            slug: "hernia-de-disco-sintomas-quando-procurar-ajuda",
             date: "02-07-2026",
             readTime: "3 min",
             category: "Saúde da Coluna",
