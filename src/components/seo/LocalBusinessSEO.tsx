@@ -1,3 +1,4 @@
+import { unstable_cache } from "next/cache";
 import { getLocationsContent } from "@/components/sections/locations/data/get-locations-content";
 import JsonLdHead from "@/components/seo/JsonLdHead";
 import {
@@ -12,14 +13,36 @@ import {
     buildPhysicianAffiliations,
 } from "@/lib/physician-schema";
 
+const getCachedLocationsForSEO = unstable_cache(
+    async () => getLocationsContent(),
+    ["seo-locations-units"],
+    { revalidate: 300 }
+);
+
+function formatBrazilianPhoneE164(phone?: string, fallback?: string): string {
+    const digits = (phone || "").replace(/[^0-9]/g, "");
+    if (!digits) return fallback || PRIMARY_UNIT.telephone;
+    return digits.startsWith("55") ? `+${digits}` : `+55${digits}`;
+}
+
 export async function LocalBusinessSEO() {
-    const locations = await getLocationsContent();
+    const locations = await getCachedLocationsForSEO();
     const primaryPhone = getPrimaryPhoneE164();
     const affiliations = buildPhysicianAffiliations(locations.units);
 
+    const sanityPrimaryUnit = locations.units.find(
+        (u) => u.id === PRIMARY_UNIT.id || u.title.toLowerCase().includes("biocor")
+    );
+    const primaryUnitPhone = formatBrazilianPhoneE164(
+        sanityPrimaryUnit?.phone,
+        PRIMARY_UNIT.telephone
+    );
+    const primaryUnitMap = sanityPrimaryUnit?.mapUrl || PRIMARY_UNIT.mapUrl;
+    const primaryUnitStreet = sanityPrimaryUnit?.address || PRIMARY_UNIT.streetAddress;
+
     const physicianJsonLd = {
         "@context": "https://schema.org",
-        "@type": "Physician",
+        "@type": ["Physician", "MedicalOrganization"],
         "@id": PHYSICIAN_ID,
         "name": "Dr. Rômulo Oliveira",
         "alternateName": ["Dr. Romulo Oliveira", "Dr. Rômulo de Oliveira"],
@@ -31,11 +54,11 @@ export async function LocalBusinessSEO() {
         "medicalSpecialty": ["Orthopedic", "SpineSurgery"],
         "identifier": PHYSICIAN_IDENTIFIERS,
         "sameAs": getPhysicianSameAs(),
-        "hasMap": PRIMARY_UNIT.mapUrl,
+        "hasMap": primaryUnitMap,
         "priceRange": "$$$",
         "address": {
             "@type": "PostalAddress",
-            "streetAddress": PRIMARY_UNIT.streetAddress,
+            "streetAddress": primaryUnitStreet,
             "addressLocality": PRIMARY_UNIT.addressLocality,
             "addressRegion": PRIMARY_UNIT.addressRegion,
             "postalCode": PRIMARY_UNIT.postalCode,
@@ -56,7 +79,7 @@ export async function LocalBusinessSEO() {
             },
             {
                 "@type": "ContactPoint",
-                "telephone": PRIMARY_UNIT.telephone,
+                "telephone": primaryUnitPhone,
                 "contactType": "customer service",
                 "areaServed": "BR",
                 "availableLanguage": "Portuguese",

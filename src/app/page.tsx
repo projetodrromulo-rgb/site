@@ -42,7 +42,6 @@ import { getProceduresContent } from "@/components/sections/procedures/data/get-
 import { getTestimonialsContent } from "@/components/sections/testimonials/data/get-content";
 import { getFooterContent } from "@/components/sections/footer/data/get-content";
 import { getParallaxContent } from "@/components/sections/parallax/data/get-content";
-import { LocalBusinessSEO } from "@/components/seo/LocalBusinessSEO";
 
 import ParallaxSection from "@/components/sections/parallax";
 
@@ -77,7 +76,6 @@ export default async function Home() {
 
   return (
     <main className="min-h-screen bg-primary-dark text-neutral-light relative selection:bg-accent/30 flex flex-col">
-      <LocalBusinessSEO />
       <Hero content={heroContent} />
       <About content={aboutContent} />
       <Procedures content={proceduresContent} />

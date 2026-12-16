@@ -7,6 +7,7 @@ import "./blog.css"
 import SmoothScrolling from "@/components/shared/SmoothScrolling";
 import Navbar from "@/components/Navbar";
 import { MicrosoftClarity } from "@/components/MicrosoftClarity";
+import { LocalBusinessSEO } from "@/components/seo/LocalBusinessSEO";
 
 const fontSans = Inter({
   variable: "--font-sans",
@@ -103,6 +104,7 @@ export default function RootLayout({
           href="/images/hero-mobile.webp"
           media="(max-width: 767px)"
         />
+        <LocalBusinessSEO />
       </head>
       <body
         className={`${fontSans.variable} ${fontSerif.variable} ${fontMono.variable} antialiased bg-primary-dark text-neutral-light -mt-2`}
